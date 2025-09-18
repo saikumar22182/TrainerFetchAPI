@@ -1,0 +1,75 @@
+openapi: 3.0.1
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+  - url: http://localhost:8080
+    description: Generated server url
+paths:
+  /api/trainer/saveTrainerDetails:
+    post:
+      tags:
+        - trainer-controller
+      operationId: toSaveTrainerDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Trainer'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Trainer'
+  /api/trainer/{id}:
+    get:
+      tags:
+        - trainer-controller
+      operationId: getTrainerDetails
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Trainer'
+        '500': 
+           description: Invaid Trainer id
+components:
+  schemas:
+    Course:
+      type: object
+      properties:
+        courseId:
+          type: integer
+          format: int64
+        courseName:
+          type: string
+        courseDuration:
+          type: string
+        trainer:
+          $ref: '#/components/schemas/Trainer'
+    Trainer:
+      type: object
+      properties:
+        trainerId:
+          type: integer
+          format: int64
+        trainerName:
+          type: string
+        trainerEmailId:
+          type: string
+        course:
+          type: array
+          items:
+            $ref: '#/components/schemas/Course'
