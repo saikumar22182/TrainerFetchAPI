@@ -24,6 +24,8 @@ paths:
             '*/*':
               schema:
                 $ref: '#/components/schemas/Trainer'
+        '500':
+          description: Data insert failed
   /api/trainer/{id}:
     get:
       tags:
